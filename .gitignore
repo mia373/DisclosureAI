@@ -1,0 +1,9 @@
+target/
+.env
+*.iml
+.idea/
+.vscode/
+*.class
+.mvn/wrapper/maven-wrapper.jar
+*.md
+!README.md

@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: disclosureai
+  datasource:
+    url: jdbc:postgresql://localhost:5432/disclosureai
+    username: disclosureai
+    password: ${DB_PASSWORD:disclosureai}
+  flyway:
+    enabled: true
+
+disclosureai:
+  edgar:
+    # SEC's fair-access policy requires a descriptive User-Agent identifying
+    # the requester (Engineering Decision 4). Replace with your own contact.
+    user-agent: "DisclosureAI research@example.com"
+  # Embedding/LLM API keys: environment variables only, never hardcoded
+  # (Engineering Decision 3). Set OPENAI_API_KEY (or equivalent) in your
+  # shell / local .env before running ingestion or the Q&A endpoint.
+  embedding:
+    api-key: ${EMBEDDING_API_KEY:}
+  llm:
+    api-key: ${LLM_API_KEY:}
