@@ -3,7 +3,7 @@ package com.disclosureai.financials;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.disclosureai.filinglookup.PinnedFiling;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import java.io.InputStream;
 import java.math.BigDecimal;
 import java.util.List;

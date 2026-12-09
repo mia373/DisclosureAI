@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.4.2</version>
+        <version>4.2.0</version>
         <relativePath/>
     </parent>
 
@@ -18,13 +18,13 @@
     <description>Citation-backed RAG over SEC 10-K/10-Q filings</description>
 
     <properties>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
     </properties>
 
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -35,17 +35,19 @@
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
         <!-- WebClient for outbound EDGAR calls (Design Decision 5). Coexists
-             with starter-web: Spring Boot uses the servlet stack when both
+             with starter-webmvc: Spring Boot uses the servlet stack when both
              spring-webmvc and spring-webflux are on the classpath. -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webflux</artifactId>
         </dependency>
 
-        <!-- Flyway: schema migrations (Engineering Decision 5) -->
+        <!-- Flyway: schema migrations (Engineering Decision 5). Boot 4 moved
+             Flyway auto-configuration into its own module, so flyway-core alone
+             no longer triggers migrations; the starter is required. -->
         <dependency>
-            <groupId>org.flywaydb</groupId>
-            <artifactId>flyway-core</artifactId>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-flyway</artifactId>
         </dependency>
         <dependency>
             <groupId>org.flywaydb</groupId>

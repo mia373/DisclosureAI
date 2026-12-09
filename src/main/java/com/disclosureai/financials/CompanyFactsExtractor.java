@@ -1,6 +1,6 @@
 package com.disclosureai.financials;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -106,7 +106,7 @@ public class CompanyFactsExtractor {
     private Optional<JsonNode> selectEntry(JsonNode entries, String accessionNumber, LocalDate periodEnd) {
         List<JsonNode> matches = new ArrayList<>();
         for (JsonNode entry : entries) {
-            boolean sameFiling = accessionNumber.equals(entry.path("accn").asText(null));
+            boolean sameFiling = accessionNumber.equals(entry.path("accn").asString(null));
             boolean samePeriod = periodEnd.equals(parseDate(entry, "end"));
             if (sameFiling && samePeriod) {
                 matches.add(entry);
@@ -127,12 +127,12 @@ public class CompanyFactsExtractor {
                 cik,
                 accessionNumber,
                 resolved.conceptName(),
-                new BigDecimal(entry.path("val").asText()),
+                new BigDecimal(entry.path("val").asString()),
                 UNIT_USD,
                 parseDate(entry, "start"),
                 parseDate(entry, "end"),
                 entry.path("fy").asInt(),
-                entry.path("fp").asText());
+                entry.path("fp").asString());
     }
 
     /**
@@ -145,7 +145,7 @@ public class CompanyFactsExtractor {
 
     /** Returns null for absent or empty fields — instant concepts have no {@code start}. */
     private LocalDate parseDate(JsonNode entry, String field) {
-        String raw = entry.path(field).asText(null);
+        String raw = entry.path(field).asString(null);
         return raw == null || raw.isBlank() ? null : LocalDate.parse(raw);
     }
 

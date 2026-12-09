@@ -3,8 +3,8 @@ package com.disclosureai.financials;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.disclosureai.filinglookup.PinnedFiling;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import java.io.InputStream;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -100,7 +100,7 @@ class CompanyFactsExtractorTest {
 
         long entriesForThisFiling = 0;
         for (JsonNode entry : passedOver.path("units").path("USD")) {
-            if (FILING.accessionNumber().equals(entry.path("accn").asText())) {
+            if (FILING.accessionNumber().equals(entry.path("accn").asString())) {
                 entriesForThisFiling++;
             }
         }
@@ -122,13 +122,13 @@ class CompanyFactsExtractorTest {
                 companyFacts.path("facts").path("us-gaap").path("NetIncomeLoss").path("units").path("USD");
         JsonNode lastEntry = netIncomeEntries.get(netIncomeEntries.size() - 1);
 
-        assertThat(lastEntry.path("form").asText())
+        assertThat(lastEntry.path("form").asString())
                 .as("precondition: fixture's last entry is from a later filing")
                 .isEqualTo("10-Q");
 
         FinancialFact netIncome = extractByConcept().get("NetIncomeLoss");
         assertThat(netIncome.periodEnd()).isEqualTo(PERIOD_END);
-        assertThat(netIncome.value()).isNotEqualByComparingTo(new BigDecimal(lastEntry.path("val").asText()));
+        assertThat(netIncome.value()).isNotEqualByComparingTo(new BigDecimal(lastEntry.path("val").asString()));
     }
 
     @Test
@@ -139,7 +139,7 @@ class CompanyFactsExtractorTest {
         long revenueEntriesForFiling = 0;
         for (JsonNode entry : companyFacts
                 .path("facts").path("us-gaap").path("Revenues").path("units").path("USD")) {
-            if (FILING.accessionNumber().equals(entry.path("accn").asText())) {
+            if (FILING.accessionNumber().equals(entry.path("accn").asString())) {
                 revenueEntriesForFiling++;
             }
         }

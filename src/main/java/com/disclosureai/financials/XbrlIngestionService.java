@@ -1,9 +1,8 @@
 package com.disclosureai.financials;
 
 import com.disclosureai.filinglookup.PinnedFiling;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import java.io.IOException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import java.io.InputStream;
 import java.time.LocalDate;
 import java.util.List;
@@ -73,7 +72,7 @@ public class XbrlIngestionService {
     }
 
     /** Parses a Company Facts JSON document from a stream (fixture or live response body). */
-    public JsonNode parse(InputStream companyFactsJson) throws IOException {
+    public JsonNode parse(InputStream companyFactsJson) {
         return objectMapper.readTree(companyFactsJson);
     }
 }
